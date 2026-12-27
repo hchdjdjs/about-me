@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的個人自我介紹</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --accent-color: #4a90e2;
+            --secondary-text: #666666;
+        }
+        [data-theme="dark"] {
+            --bg-color: #1a1a2e;
+            --card-bg: #16213e;
+            --text-color: #e0e0e0;
+            --accent-color: #0f3460;
+            --secondary-text: #a0a0a0;
+        }
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 15px;
+        }
+        button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #357abd;
+        }
+        .section {
+            margin-top: 25px;
+        }
+        .tag {
+            display: inline-block;
+            background: #e1ecf4;
+            color: #39739d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 5px 5px 5px 0;
+            font-size: 14px;
+        }
+        .gacha-box {
+            background: var(--bg-color);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        #gacha-result {
+            font-weight: bold;
+            font-size: 18px;
+            color: #e94560;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1 style="margin:0;">你好，我是 [你的名字] 👋</h1>
+            <p style="margin:5px 0 0; color: var(--secondary-text);">[你的科系 / 職業 / 一句話座右銘]</p>
+        </div>
+        <button onclick="toggleTheme()">🌓 切換深淺模式</button>
+    </header>
+
+    <div class="section">
+        <h2>📝 關於我</h2>
+        <p>這裡可以寫一段你的自我介紹！例如：我目前就讀於＿＿系，平常喜歡探索新科技與打電動，也正在學習如何運用生成式 AI 提升生活與學習效率。</p>
+    </div>
+
+    <div class="section">
+        <h2>🎮 我的興趣與專長</h2>
+        <span class="tag">#線上遊戲</span>
+        <span class="tag">#音樂欣賞</span>
+        <span class="tag">#AI 應用</span>
+        <span class="tag">#美食探索</span>
+    </div>
+
+    <div class="section">
+        <h2>🎲 隨機決定今天要做什麼？（互動抽籤）</h2>
+        <div class="gacha-box">
+            <p>不知道下課或放假要幹嘛嗎？抽一個我的日常活動吧！</p>
+            <div id="gacha-result">點擊下方按鈕開始抽取 ✨</div>
+            <button onclick="drawActivity()">抽一個活動！</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleTheme() {
+        const body = document.body;
+        if (body.getAttribute("data-theme") === "dark") {
+            body.removeAttribute("data-theme");
+        } else {
+            body.setAttribute("data-theme", "dark");
+        }
+    }
+
+    const activities = [
+        "🎮 開一局刺激的射擊遊戲放鬆一下",
+        "🎧 戴上耳機聽最喜歡的歌單",
+        "🍜 去吃一碗熱騰騰的拉麵",
+        "💻 研究一個酷炫的 AI 新工具",
+        "😴 好好睡個午覺補充能量"
+    ];
+
+    function drawActivity() {
+        const randomIndex = Math.floor(Math.random() * activities.length);
+        document.getElementById("gacha-result").innerText = activities[randomIndex];
+    }
+</script>
+
+</body>
+</html>
