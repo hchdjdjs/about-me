@@ -3,143 +3,354 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>吳泓霖 (81411129) - 個人自我介紹</title>
+    <title>吳泓霖 | 資訊管理系數位名片</title>
     <style>
         :root {
-            --bg-color: #f4f7f6;
-            --card-bg: #ffffff;
-            --text-color: #333333;
-            --accent-color: #4a90e2;
-            --secondary-text: #666666;
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #0284c7;
+            --primary-soft: #e0f2fe;
+            --border-color: #cbd5e1;
         }
         [data-theme="dark"] {
-            --bg-color: #1a1a2e;
-            --card-bg: #16213e;
-            --text-color: #e0e0e0;
-            --accent-color: #0f3460;
-            --secondary-text: #a0a0a0;
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #111827 100%);
+            --card-bg: rgba(30, 41, 59, 0.92);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-soft: #0c4a6e;
+            --border-color: #334155;
         }
+        * { box-sizing: border-box; }
         body {
-            font-family: "Microsoft JhengHei", sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: "Microsoft JhengHei", system-ui, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
             margin: 0;
-            padding: 20px;
+            padding: 24px;
             display: flex;
+            align-items: center;
             justify-content: center;
             transition: all 0.3s ease;
         }
-        .container {
-            max-width: 600px;
+        .dashboard {
+            max-width: 880px;
             width: 100%;
             background: var(--card-bg);
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            overflow: hidden;
         }
-        header {
+        @media (max-width: 720px) {
+            .dashboard { grid-template-columns: 1fr; }
+        }
+        /* 左側名片欄 */
+        .sidebar {
+            padding: 32px 24px;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: rgba(148, 163, 184, 0.05);
+        }
+        .badge-id {
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 16px;
+        }
+        .monogram {
+            width: 84px;
+            height: 84px;
+            border-radius: 22px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 32px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 16px rgba(2, 132, 199, 0.25);
+        }
+        .typing-box {
+            min-height: 24px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            margin: 8px 0 20px;
+        }
+        .status-pill {
+            width: 100%;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            font-size: 13px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .status-pill:hover { transform: translateY(-2px); }
+        .action-btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .theme-btn {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 13px;
+        }
+        /* 右側內容區 */
+        .main-content {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .skill-row { margin-bottom: 16px; }
+        .skill-label {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--bg-color);
-            padding-bottom: 15px;
-        }
-        button {
-            background-color: #4a90e2;
-            color: white;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 8px;
-            cursor: pointer;
             font-size: 14px;
-            transition: background 0.2s;
-        }
-        button:hover {
-            background-color: #357abd;
-        }
-        .section {
-            margin-top: 25px;
-        }
-        .tag {
-            display: inline-block;
-            background: #e1ecf4;
-            color: #39739d;
-            padding: 5px 12px;
-            border-radius: 20px;
-            margin: 5px 5px 5px 0;
-            font-size: 14px;
-        }
-        .gacha-box {
-            background: var(--bg-color);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            margin-top: 10px;
-        }
-        #gacha-result {
             font-weight: bold;
-            font-size: 18px;
-            color: #e94560;
-            margin: 10px 0;
+            margin-bottom: 6px;
+        }
+        .bar-bg {
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 99px;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .mini-card {
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: rgba(148, 163, 184, 0.04);
+        }
+        .mini-card h4 { margin: 0 0 6px; color: var(--primary); }
+        .mini-card p { margin: 0; font-size: 13px; color: var(--text-muted); }
+        .footer-note {
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <header>
+<div class="dashboard">
+    <aside class="sidebar">
+        <span class="badge-id">學號：81411129</span>
+        <div class="monogram">吳</div>
+        <h2 style="margin: 0;">吳泓霖</h2>
+        <p style="margin: 4px 0 0; font-size: 14px; color: var(--text-muted);">資訊管理系</p>
+        
+        <div class="typing-box" id="typingText"></div>
+
+        <div class="status-pill" onclick="cycleStatus()" title="點擊切換目前狀態">
+            目前狀態：<strong id="statusText">🟢 專心學習資管專業中</strong>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">(點我切換狀態)</div>
+        </div>
+
+        <button class="action-btn" onclick="copyInfo()">📋 複製學號與姓名</button>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 切換深色模式</button>
+    </aside>
+
+    <main class="main-content">
         <div>
-            <h1 style="margin:0;">你好，我是吳泓霖 👋</h1>
-            <p style="margin:5px 0 0; color: var(--secondary-text);">資訊管理系 ｜ 學號：81411129</p>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('profile', this)">個人簡介</button>
+                <button class="tab-btn" onclick="switchTab('skills', this)">學習與技能</button>
+                <button class="tab-btn" onclick="switchTab('interests', this)">日常與興趣</button>
+            </div>
+
+            <div id="profile" class="tab-panel active">
+                <h3 style="margin-top: 0;">關於我</h3>
+                <p style="line-height: 1.7; color: var(--text-muted);">
+                    你好！我是就讀於<strong>資訊管理系</strong>的<strong>吳泓霖</strong>（學號：81411129）。我對數位科技、網頁前端架構與生成式 AI 應用有著濃厚的興趣。
+                </p>
+                <p style="line-height: 1.7; color: var(--text-muted);">
+                    在大學期間，我致力於培養程式邏輯與系統分析能力，並習慣透過 AI 工具輔助學習與開發實作，將課堂理論轉化為實際上線的數位作品。
+                </p>
+            </div>
+
+            <div id="skills" class="tab-panel">
+                <h3 style="margin-top: 0;">專業能力與探索領域</h3>
+                <div class="skill-row">
+                    <div class="skill-label"><span>網頁設計基礎 (HTML / CSS / JS)</span><span>85%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label"><span>生成式 AI 提示詞與輔助開發</span><span>90%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label"><span>資訊系統分析與問題解決</span><span>80%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label"><span>GitHub 雲端部署與版本管理</span><span>75%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
+                </div>
+            </div>
+
+            <div id="interests" class="tab-panel">
+                <h3 style="margin-top: 0;">課餘生活與喜好</h3>
+                <div class="grid-cards">
+                    <div class="mini-card">
+                        <h4>🎮 線上合作遊戲</h4>
+                        <p>喜歡需講求戰術配合與反應速度的射擊與動作遊戲，享受與隊友破關的成就感。</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>🤖 AI 新工具研究</h4>
+                        <p>關注最新 AI 應用趨勢，嘗試用自動化工具提升報告製作與程式撰寫效率。</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>🎧 音樂與放鬆</h4>
+                        <p>寫程式或讀書時喜歡搭配純音樂或流行歌單，幫助自己維持專注力。</p>
+                    </div>
+                    <div class="mini-card">
+                        <h4>🍜 美食探索</h4>
+                        <p>放假時喜歡發掘好吃的在地小吃與拉麵店，用美食替一週的課業充電。</p>
+                    </div>
+                </div>
+            </div>
         </div>
-        <button onclick="toggleTheme()">🌓 切換深淺模式</button>
-    </header>
 
-    <div class="section">
-        <h2>📝 關於我</h2>
-        <p>我是吳泓霖（學號：81411129），目前就讀於資訊管理系。平時對資訊科技應用、程式設計與網頁開發充滿興趣，也喜歡探索各種生成式 AI 工具來提升學習與生活效率，課餘時間則喜歡透過遊戲與音樂放鬆身心。</p>
-    </div>
-
-    <div class="section">
-        <h2>💻 專業領域與興趣</h2>
-        <span class="tag">#資訊管理</span>
-        <span class="tag">#AI 應用與開發</span>
-        <span class="tag">#程式設計</span>
-        <span class="tag">#線上遊戲</span>
-        <span class="tag">#音樂欣賞</span>
-    </div>
-
-    <div class="section">
-        <h2>🎲 隨機決定今天要做什麼？（互動抽籤）</h2>
-        <div class="gacha-box">
-            <p>不知道下課或放假要幹嘛嗎？抽一個我的日常活動吧！</p>
-            <div id="gacha-result">點擊下方按鈕開始抽取 ✨</div>
-            <button onclick="drawActivity()">抽一個活動！</button>
+        <div class="footer-note">
+            <span>吳泓霖 (81411129)</span>
+            <span>Deployed on GitHub Pages</span>
         </div>
-    </div>
+    </main>
 </div>
 
 <script>
+    // 動態打字機效果
+    const phrases = ["資訊管理系學生", "生成式 AI 探索者", "網頁前端實作練習生", "熱愛合作的遊戲玩家"];
+    let pIdx = 0, cIdx = 0, isDeleting = false;
+    function typeLoop() {
+        const current = phrases[pIdx];
+        const el = document.getElementById("typingText");
+        el.innerText = current.substring(0, cIdx) + "|";
+        if (!isDeleting && cIdx < current.length) {
+            cIdx++;
+            setTimeout(typeLoop, 120);
+        } else if (isDeleting && cIdx > 0) {
+            cIdx--;
+            setTimeout(typeLoop, 60);
+        } else {
+            isDeleting = !isDeleting;
+            if (!isDeleting) pIdx = (pIdx + 1) % phrases.length;
+            setTimeout(typeLoop, isDeleting ? 1200 : 300);
+        }
+    }
+    typeLoop();
+
+    // 狀態切換器
+    const statuses = [
+        "🟢 專心學習資管專業中",
+        "💻 正在研究 AI 與網頁程式",
+        "🎮 課餘時間遊戲連線中",
+        "☕ 咖啡充電休息模式"
+    ];
+    let sIdx = 0;
+    function cycleStatus() {
+        sIdx = (sIdx + 1) % statuses.length;
+        document.getElementById("statusText").innerText = statuses[sIdx];
+    }
+
+    // 分頁切換
+    function switchTab(panelId, btn) {
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.getElementById(panelId).classList.add("active");
+        btn.classList.add("active");
+    }
+
+    // 深淺主題切換
     function toggleTheme() {
         const body = document.body;
+        const btn = document.getElementById("themeBtn");
         if (body.getAttribute("data-theme") === "dark") {
             body.removeAttribute("data-theme");
+            btn.innerText = "🌙 切換深色模式";
         } else {
             body.setAttribute("data-theme", "dark");
+            btn.innerText = "☀ 切換淺色模式";
         }
     }
 
-    const activities = [
-        "🎮 開一局刺激的線上遊戲放鬆一下",
-        "💻 練習寫程式或研究酷炫的 AI 新工具",
-        "🎧 戴上耳機聽最喜歡的歌單",
-        "🍜 去吃一碗熱騰騰的拉麵",
-        "😴 好好睡個午覺補充能量"
-    ];
-
-    function drawActivity() {
-        const randomIndex = Math.floor(Math.random() * activities.length);
-        document.getElementById("gacha-result").innerText = activities[randomIndex];
+    // 一鍵複製資訊
+    function copyInfo() {
+        navigator.clipboard.writeText("資訊管理系 吳泓霖 (81411129)").then(() => {
+            alert("已複製個人名片資訊：資訊管理系 吳泓霖 (81411129)");
+        });
     }
 </script>
 
